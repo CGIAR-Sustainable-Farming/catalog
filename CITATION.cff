@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: Please cite this version of the software. Cite source datasets separately.
+type: software
+title: CGIAR Sustainable Farming metadata catalogue and review workflow
+authors:
+- name: CGIAR Sustainable Farming catalogue team
+version: 0.1.0
+repository-code: https://github.com/CGIAR-Sustainable-Farming/catalog
+url: https://cgiar-sustainable-farming.github.io/
+abstract: This repository provides forms, review templates and validation workflows for
+  submitting metadata to the Sustainable Farming Data Hub. The first release contains the
+  workflow and an empty approved catalogue. Original project data and metadata are licensed
+  under CC BY 4.0. Reused CGIAR Climate Data Hub templates and workflows retain Apache-2.0.
+  Each catalogued asset has its own terms.
+keywords:
+- CGIAR
+- sustainable farming
+- metadata
+- catalogue
+- data curation
+license: MIT

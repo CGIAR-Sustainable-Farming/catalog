@@ -1,0 +1,44 @@
+{
+  "title": "CGIAR Sustainable Farming metadata catalogue and review workflow",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "CGIAR Sustainable Farming catalogue team"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "CGIAR Climate Data Hub",
+      "type": "Producer"
+    },
+    {
+      "name": "Steward, Pete",
+      "type": "ProjectMember"
+    }
+  ],
+  "description": "<p>This repository provides forms, review templates and validation workflows for submitting metadata to the Sustainable Farming Data Hub. The first release contains the workflow and an empty approved catalogue.</p><p>Original project code is licensed under MIT. Original project data and metadata are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Reused CGIAR Climate Data Hub templates and workflows retain Apache-2.0. Each catalogued asset has its own terms.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "CGIAR",
+    "sustainable farming",
+    "metadata",
+    "catalogue",
+    "data curation"
+  ],
+  "communities": [
+    {
+      "identifier": "cgiar-sustainable-farming"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CGIAR-Sustainable-Farming/catalog/blob/v0.1.0/README.md",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://cgiar-sustainable-farming.github.io/",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
