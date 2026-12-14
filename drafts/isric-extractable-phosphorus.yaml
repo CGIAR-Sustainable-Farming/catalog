@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
+# SFP review draft. Confirm institutional roles and terms before promotion.
+# Proposed roles follow ISRIC's published grant and SFP's external catalogue practice.
+cdh_schema_version: "v0.5.0"
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+id: isric-extractable-phosphorus
+# CDH fallback for an unversioned distribution. ISRIC supplies no edition label.
+version: "1"
+title: Africa SoilGrids nutrients - Extractable Phosphorus (P)
+description: >-
+  This map predicts Mehlich 3 extractable phosphorus concentration in the fine earth
+  fraction of topsoil. It supports regional comparisons of soil fertility.
+  The laboratory test uses the Mehlich 3 extractant. Its result depends on the extraction method.
+resource_type: dataset
+created: "2026-12-14"
+updated: "2026-12-14"
+access: public
+# The project links to ODbL. The individual record names ODbL but links to DbCL.
+license: ODbL-1.0
+attribution: >-
+  Credit ISRIC - World Soil Information, Johan Leenaars and Tom Hengl.
+  Cite the dataset record and the mapping study. ISRIC's project links to ODbL 1.0.
+  The individual record names ODbL but links to DbCL. Check terms with ISRIC
+  before redistributing the raster.
+keywords: [soil fertility, digital soil mapping, Mehlich-3, extractable P, M3-P]
+contact:
+  - organization: ISRIC - World Soil Information
+    email: data@isric.org
+    roles: [producer, licensor, point-of-contact]
+  - organization: SFP Data Hub catalogue team
+    roles: [maintainer]
+citation:
+  title: Africa SoilGrids nutrients - Extractable Phosphorus (P)
+  authors:
+    - family: Leenaars
+      given: Johan
+    - family: Hengl
+      given: Tom
+  date: "2016-12-05"
+  url: https://data.isric.org/srv/api/records/9ab49037-8827-456f-b819-8e4c84aa22ca
+related_publications:
+  - doi: 10.1007/s10705-017-9870-x
+spatial:
+  geography: [sub-saharan-africa]
+  bbox: [-29.72963827780027, -34.90458989048143, 55.42452825261973, 28.682910007778577]
+  crs: EPSG:4326
+temporal:
+  start_date: "1980-01-01"
+  end_date: "2016-12-31"
+note: >-
+  This is one static prediction for 0–30 cm. The dates describe ISRIC's source
+  coverage from 1980 to 2016. There are no annual layers. The raster envelope
+  contains masked cells, including areas outside the mapped land. Predictions
+  can differ from soil tests at individual sites. This file supplies no
+  cell-level uncertainty band.
+structures:
+  - name: topsoil
+    dimensions:
+      - name: cell
+        type: xy
+        step: 0.00208333333
+        unit: degree
+        description: Nominal 250 m grid with 40,874 columns and 30,522 rows.
+    variables:
+      - name: mehlich_3_phosphorus
+        description: >-
+          Predicted Mehlich 3 extractable phosphorus in the top 0–30 cm of soil.
+          Mask -32768 first. Divide valid values by 100 to obtain mg/kg. The file has no embedded conversion factor.
+        data_type: int16
+        nodata: -32768
+        unit: "0.01 mg kg-1"
+data:
+  - name: geotiff
+    description: >-
+      Band 1 contains Mehlich 3 extractable phosphorus. The compressed GeoTIFF
+      has 512 × 512 tiles and internal overviews. ISRIC supports HTTP byte ranges.
+      The file fails Cloud Optimized GeoTIFF layout validation. Mask -32768 before conversion. Divide valid values by 100 to obtain mg/kg. The file has no embedded conversion factor.
+    media_type: "image/tiff; application=geotiff"
+    file_size: 989219110
+    locations:
+      - url: https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_m_agg30cm.tif
+processing:
+  - id: source
+    description: >-
+      ISRIC combined observations from the Africa Soil Profiles database and
+      partner soil surveys with environmental predictors. An ensemble of
+      random forest and gradient boosting produced the mapped mean estimates.
+      See the [ISRIC project](https://isric.org/projects/soil-nutrient-maps-of-sub-saharan-africa-at-250-m-resolution/).
+cdh:
+  domain: [land]
+  usage:
+    intended_uses:
+      - >-
+        Compare predicted topsoil Mehlich 3 extractable phosphorus at sample locations for
+        regional soil fertility assessments. Read band 1 at WGS 84 longitude and
+        latitude. With the GDAL command-line tools installed, run
+        `gdallocationinfo -valonly -wgs84 /vsicurl/https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_m_agg30cm.tif 36.8 -1.3`.
+        Discard -32768. Divide the remaining values by 100. At this point the raw value is 1784, or 17.84 mg/kg.
+    not_recommended_for:
+      - use: Inferring past fertiliser application rates from mapped phosphorus
+        reason: The model estimates soil concentration without attributing it to individual inputs.
+        use_instead: Dated farm input records or experimental treatment logs.
+      - use: Setting a fertiliser dose for a specific field
+        reason: A grid prediction cannot resolve within-field variability or supply crop-specific response calibration.
+        use_instead: Local soil tests with locally calibrated crop response guidance.
+additional_links:
+  - rel: about
+    title: ISRIC regional soil nutrient maps and unit conversions
+    url: https://isric.org/projects/soil-nutrient-maps-of-sub-saharan-africa-at-250-m-resolution/
+  - rel: license
+    title: Open Database License 1.0 as linked by the ISRIC nutrient project
+    url: https://opendatacommons.org/licenses/odbl/1-0/
+  - rel: related
+    title: ISRIC data and software policy
+    url: https://resources.isric.org/guide/data-software-policy/

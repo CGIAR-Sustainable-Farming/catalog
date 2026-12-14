@@ -13,9 +13,30 @@ Provisional roles: CIMMYT as producer/licensor; SFP catalogue team as maintainer
 
 ## Review and release
 
-Resolve open source facts and roles, verify licences and asset links, then move an approved version into `records/` through a reviewed pull request. Published records must pass the official CDH v0.5.0 validator. Draft-only changes do not fail CI for known incompleteness; they must not be promoted automatically.
+Resolve open source facts and roles, verify licences and asset links, then move an approved version into `records/` through a reviewed pull request. Published records must pass the official CDH v0.5.0 validator. New or edited drafts require metadata review evidence and validation. Older drafts remain separate until edited. No draft is promoted automatically.
 
 The website rebuilds daily and on manual dispatch. It fetches the latest catalogue commit and records the exact revision in `/upstream-provenance.json`. A failed build preserves the previous deployment. No cross-repository personal access token is required.
+
+## Required metadata checks
+
+Use both [cdh-metadata](https://github.com/CGIAR-Climate-Data-Hub/skills/tree/97aae5103ef7c3e47c8f69d99f26c2746073ef33/.agents/skills/cdh-metadata) and [cdh-metadata-verify](https://github.com/CGIAR-Climate-Data-Hub/skills/tree/97aae5103ef7c3e47c8f69d99f26c2746073ef33/.agents/skills/cdh-metadata-verify) for new or edited records, including external datasets. Read both SKILL.md files. Use the upstream commits pinned in `.github/workflows/validate.yml`. Set `STANDARD_DIR` and `SKILLS_DIR` to the absolute paths of those two checkouts. Install the standard's locked Node dependencies, Python requests, PyYAML and the relevant file reader, such as rasterio for GeoTIFF.
+
+1. Inspect the source and write the YAML under `drafts/`. Check the licence, contacts, provenance, variable definitions, units and limitations against provider evidence. Distinguish range access from cloud format conformance.
+2. Run both checks below on the final bytes. Review the findings, including skipped checks. A schema pass cannot establish scientific accuracy or licensing authority.
+3. Run the independent test described by the verification skill. Give the tester only the record, a realistic task and a private scratch directory. Record the result and score. Keep full logs private.
+4. Save evidence as `reviews/<relative YAML path>.json`. Follow the [phosphorus example](reviews/drafts/isric-total-phosphorus.yaml.json). Set `sha256` to the file digest, record the pinned skills revision and copy the verifier's JSON result object under `cdh-metadata-verify`. Remove the local record path. Include a public-safe source review, test result, score and outstanding gaps. Refresh evidence whenever the YAML changes.
+5. Run `python scripts/check-metadata.py` before requesting review. CI checks changed drafts, drafts with evidence and all published records. It reruns profile validation and offline verification without fetching contributor-supplied URLs. Reviewers check the reported live evidence. A draft with open gaps, uninspected assets, high findings or a score below 8 cannot enter `records/`. On approval move the evidence to the matching path under `reviews/records/`.
+
+```sh
+record=drafts/isric-total-phosphorus.yaml
+report_dir=$(mktemp -d)
+(cd "$STANDARD_DIR" && npm ci --ignore-scripts)
+node "$STANDARD_DIR/scripts/validate-yaml.js" --profile "$STANDARD_DIR/spec/schemas/profiles/cdh.schema.json" "$record"
+python "$SKILLS_DIR/.agents/skills/cdh-metadata-verify/scripts/verify_record.py" "$record" \
+  --standard-dir "$STANDARD_DIR" --json "$report_dir/report.json" \
+  --md "$report_dir/report.md" --review "$report_dir/review.md"
+shasum -a 256 "$record"
+```
 
 ## STAC
 

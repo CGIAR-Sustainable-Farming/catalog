@@ -1,0 +1,32 @@
+{
+  "sha256": "6fd827d4e81d77dd84a9f2626d0258f164e2a12f8365bc8362ddfe7924061f89",
+  "skills_commit": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+  "authored_with": "cdh-metadata",
+  "cdh-metadata-verify": {
+    "id": "isric-total-phosphorus",
+    "version": "1",
+    "schema_version": "v0.5.0",
+    "findings": [
+      {
+        "severity": "INFO",
+        "path": "/",
+        "check": "schema",
+        "message": "validate-yaml.js (v0.5.0): ok",
+        "record_value": null,
+        "observed": null,
+        "hint": ""
+      }
+    ],
+    "checked_urls": 6,
+    "assets_inspected": 1
+  },
+  "review_date": "2026-12-14",
+  "source_review": "ISRIC project and individual metadata checked against the GeoTIFF. One Int16 band, 0–30 cm, NoData -32768. Product page identifies ODbL 1.0. ISRIC and the SFP Data Hub catalogue team are proposed as licensor and metadata maintainer respectively. Follow the project and catalogue units of mg/kg despite the ambiguous TIFF title.",
+  "user_test": "Independent reader using metadata alone at (36.8, -1.3) and (34.75, -0.1) obtained 633 and 758 mg/kg without rescaling. All 12 checks passed. A static prediction cannot identify 2010 concentrations or fertiliser application rates.",
+  "score": 10,
+  "cloud_access": "HTTP 206. DEFLATE, 512 × 512 tiles, nine overviews. rio-cogeo 7.0.4 strict validation failed. Main IFD at byte 664153620 and incorrectly ordered overviews. Advertise as GeoTIFF only.",
+  "gaps": [
+    "Confirm the proposed institutional roles before promotion.",
+    "Resolve the ODbL label and DbCL hyperlink discrepancy with ISRIC before formal publication."
+  ]
+}
