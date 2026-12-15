@@ -1,4 +1,4 @@
-"""Require current review evidence and rerun trusted offline checks in CI."""
+"""Require CDH evidence, offline rechecks and live Hugging Face package checks."""
 import hashlib
 import json
 import os
@@ -55,7 +55,7 @@ def check(record):
 
 # Recheck all published records and changed drafts. Older unreviewed drafts
 # remain isolated. Removing or replacing evidence also triggers a check.
-targets = {p for p in Path("records").rglob("*") if p.suffix in (".yaml", ".yml")}
+targets = {p for p in Path("records").rglob("*") if p.suffix.lower() in (".yaml", ".yml")}
 base = os.environ.get("BASE", "")
 if base and base.strip("0"):
     changes = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z",
@@ -64,7 +64,7 @@ if base and base.strip("0"):
         if name.startswith("reviews/") and name.endswith(".json"):
             name = name[len("reviews/"):-len(".json")]
         path = Path(name)
-        if path.is_file() and path.suffix in (".yaml", ".yml"):
+        if path.is_file() and path.suffix.lower() in (".yaml", ".yml"):
             targets.add(path)
 for path in Path("reviews/drafts").rglob("*.json"):
     record = Path(str(path.relative_to("reviews"))[:-len(".json")])
@@ -79,7 +79,10 @@ for record in files:
     check(record)
 subprocess.run(["node", standard / "scripts/validate-yaml.js", "--profile",
                 standard / "spec/schemas/profiles/cdh.schema.json", *files], check=True)
-# Never fetch untrusted record URLs from pull-request CI. Live results come
-# from the author's report, reviewed by a code owner.
+# The upstream verifier stays offline. The package check below constructs
+# only fixed-origin HF metadata requests and never runs dataset examples.
 subprocess.run([sys.executable, tools / "cdh-metadata-verify/scripts/verify_record.py",
                 "--standard-dir", standard, "--no-remote", *files], check=True)
+
+subprocess.run(["node", ".agents/skills/sfp-hugging-face/scripts/check.mjs", *files],
+               env={**os.environ, "STANDARD_DIR": str(standard)}, check=True)

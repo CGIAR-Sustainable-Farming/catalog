@@ -1,0 +1,4 @@
+interface:
+  display_name: "SFP Hugging Face release checks"
+  short_description: "Prepare and check Hugging Face packages for SFP"
+  default_prompt: "Use $sfp-hugging-face to check this Hugging Face dataset against the SFP catalogue requirements."
