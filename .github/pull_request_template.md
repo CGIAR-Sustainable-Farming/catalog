@@ -14,6 +14,8 @@ the record prior to submission.
 ## Checklist
 
 - [ ] Full record has been reviewed and approved by the human author
+- [ ] Authored with `cdh-metadata` and verified with `cdh-metadata-verify`
+- [ ] Current YAML digest, live report, source review, metadata-only test and remaining gaps recorded under `reviews/`
 - [ ] `cdh_schema_version` is the supported v0.5.0 release
 - [ ] Links resolve (the Check links job will flag any that don't)
 - [ ] Hosted assets pass cloud-format validation and remote partial-read checks

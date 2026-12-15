@@ -1,0 +1,41 @@
+{
+  "sha256": "3bc58e36ffe6622ee3a1e1534e52686cf20301fc4f271e4f3af31793a3a1e819",
+  "skills_commit": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+  "authored_with": "cdh-metadata",
+  "cdh-metadata-verify": {
+    "id": "isric-total-phosphorus",
+    "version": "1",
+    "schema_version": "v0.5.0",
+    "findings": [
+      {
+        "severity": "LOW",
+        "path": "/processing/1/derived_from/0/version",
+        "check": "provenance",
+        "message": "source version not pinned",
+        "record_value": "https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_t_m_agg30cm.tif",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "INFO",
+        "path": "/",
+        "check": "schema",
+        "message": "validate-yaml.js (v0.5.0): ok",
+        "record_value": null,
+        "observed": null,
+        "hint": ""
+      }
+    ],
+    "checked_urls": 12,
+    "assets_inspected": 2
+  },
+  "review_date": "2026-12-15",
+  "source_review": "Checked ISRIC project, record, units, source dates and original raster. One static 0–30 cm prediction, not annual measurements. ISRIC names ODbL 1.0 and links to DbCL in the record. Both notices retained. SFP repackaged native Int16 values without changing the grid or missing cells. The ISRIC project and record specify mg/kg despite the legacy TIFF title. ISRIC supplies no edition label. Retain the source checksum and the verifier warning rather than assign an invented source version.",
+  "user_test": "Independent metadata-only task on the public COG with anonymous partial reads. At (36.8, -1.3) and (34.75, -0.1) the reader obtained 633 and 758 mg/kg total P. All nine checks passed without guessing or blocking. The reader identified the static map and rejected annual and fertiliser-rate interpretations. Rights scope awaits clarification.",
+  "score": 9,
+  "cloud_access": "CGIAR-SFP COG 142c82ec13a28ce199d1bf357d3bff170bc22209 passed strict rio-cogeo validation and anonymous full-download SHA-256 verification. HTTP 206 at the header, interior and tail. Native GDAL reads match ISRIC at both test points. The original ISRIC GeoTIFF supports ranges but fails strict COG validation.",
+  "gaps": [
+    "Confirm proposed institutional licensing and maintenance roles before formal catalogue approval.",
+    "ISRIC names ODbL but the individual record links to DbCL. Both notices are preserved. Confirm interpretation for formal sign-off."
+  ]
+}
