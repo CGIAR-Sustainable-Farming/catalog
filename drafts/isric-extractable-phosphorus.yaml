@@ -14,22 +14,22 @@ description: >-
   The laboratory test uses the Mehlich 3 extractant. Its result depends on the extraction method.
 resource_type: dataset
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-15"
 access: public
 # The project links to ODbL. The individual record names ODbL but links to DbCL.
 license: ODbL-1.0
 attribution: >-
   Credit ISRIC - World Soil Information, Johan Leenaars and Tom Hengl.
   Cite the dataset record and the mapping study. ISRIC's project links to ODbL 1.0.
-  The individual record names ODbL but links to DbCL. Check terms with ISRIC
-  before redistributing the raster.
+  The individual record names ODbL but links to DbCL. Retain both notices,
+  provide attribution and follow ODbL share-alike terms.
 keywords: [soil fertility, digital soil mapping, Mehlich-3, extractable P, M3-P]
 contact:
   - organization: ISRIC - World Soil Information
     email: data@isric.org
     roles: [producer, licensor, point-of-contact]
   - organization: SFP Data Hub catalogue team
-    roles: [maintainer]
+    roles: [processor, maintainer]
 citation:
   title: Africa SoilGrids nutrients - Extractable Phosphorus (P)
   authors:
@@ -71,13 +71,24 @@ structures:
         nodata: -32768
         unit: "0.01 mg kg-1"
 data:
+  - name: cog
+    description: >-
+      Primary download from CGIAR-SFP on Hugging Face. Read band 1 at native
+      resolution using HTTP ranges. Mask -32768 first. Divide valid cells by 100 for mg/kg.
+      Use averaged overviews only for display.
+    media_type: "image/tiff; application=geotiff; profile=cloud-optimized"
+    file_size: 812989846
+    checksum: sha256:aa8c6cf1e3ce163f105fb52c575ee1a05c918083adb0552993525f623fb31176
+    locations:
+      - url: https://huggingface.co/datasets/CGIAR-SFP/isric-ssa-phosphorus-250m/resolve/142c82ec13a28ce199d1bf357d3bff170bc22209/data/isric-ssa-mehlich-3-phosphorus-0-30cm-250m.cog.tif
   - name: geotiff
     description: >-
-      Band 1 contains Mehlich 3 extractable phosphorus. The compressed GeoTIFF
+      Original ISRIC download. Band 1 contains Mehlich 3 extractable phosphorus. The compressed GeoTIFF
       has 512 × 512 tiles and internal overviews. ISRIC supports HTTP byte ranges.
       The file fails Cloud Optimized GeoTIFF layout validation. Mask -32768 before conversion. Divide valid values by 100 to obtain mg/kg. The file has no embedded conversion factor.
     media_type: "image/tiff; application=geotiff"
     file_size: 989219110
+    checksum: sha256:87befa222e1cf0987add83f00a9574ccd46d8590be2b65fa96c43b355e7744c1
     locations:
       - url: https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_m_agg30cm.tif
 processing:
@@ -87,6 +98,18 @@ processing:
       partner soil surveys with environmental predictors. An ensemble of
       random forest and gradient boosting produced the mapped mean estimates.
       See the [ISRIC project](https://isric.org/projects/soil-nutrient-maps-of-sub-saharan-africa-at-250-m-resolution/).
+  - id: cog
+    date: "2026-12-14"
+    description: >-
+      SFP repacked the ISRIC raster into 512 × 512 DEFLATE tiles and rebuilt
+      seven display overviews using averages of valid pixels. Full-resolution
+      values, grid and missing cells match the original. Source checksums
+      were computed by SFP.
+    derived_from:
+      - url: https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_m_agg30cm.tif
+    code:
+      url: https://huggingface.co/datasets/CGIAR-SFP/isric-ssa-phosphorus-250m/raw/142c82ec13a28ce199d1bf357d3bff170bc22209/build.py
+      version: "142c82ec13a28ce199d1bf357d3bff170bc22209"
 cdh:
   domain: [land]
   usage:
@@ -95,7 +118,7 @@ cdh:
         Compare predicted topsoil Mehlich 3 extractable phosphorus at sample locations for
         regional soil fertility assessments. Read band 1 at WGS 84 longitude and
         latitude. With the GDAL command-line tools installed, run
-        `gdallocationinfo -valonly -wgs84 /vsicurl/https://files.isric.org/public/af250m_nutrient/af250m_nutrient_p_m_agg30cm.tif 36.8 -1.3`.
+        `gdallocationinfo --config GDAL_DISABLE_READDIR_ON_OPEN EMPTY_DIR -valonly -wgs84 /vsicurl/https://huggingface.co/datasets/CGIAR-SFP/isric-ssa-phosphorus-250m/resolve/142c82ec13a28ce199d1bf357d3bff170bc22209/data/isric-ssa-mehlich-3-phosphorus-0-30cm-250m.cog.tif 36.8 -1.3`.
         Discard -32768. Divide the remaining values by 100. At this point the raw value is 1784, or 17.84 mg/kg.
     not_recommended_for:
       - use: Inferring past fertiliser application rates from mapped phosphorus
@@ -114,3 +137,12 @@ additional_links:
   - rel: related
     title: ISRIC data and software policy
     url: https://resources.isric.org/guide/data-software-policy/
+  - rel: license
+    title: Database Contents License 1.0 linked by the ISRIC metadata
+    url: https://opendatacommons.org/licenses/dbcl/1-0/
+  - rel: related
+    title: CGIAR-SFP distribution and attribution on Hugging Face
+    url: https://huggingface.co/datasets/CGIAR-SFP/isric-ssa-phosphorus-250m
+  - rel: related
+    title: Conversion manifest and source checksums
+    url: https://huggingface.co/datasets/CGIAR-SFP/isric-ssa-phosphorus-250m/raw/142c82ec13a28ce199d1bf357d3bff170bc22209/manifest.json
