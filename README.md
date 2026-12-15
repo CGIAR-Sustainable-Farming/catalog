@@ -38,6 +38,12 @@ python "$SKILLS_DIR/.agents/skills/cdh-metadata-verify/scripts/verify_record.py"
 shasum -a 256 "$record"
 ```
 
+## Hugging Face package check
+
+For every Hugging Face data location, including mirrors and discovery submissions, use the [SFP Hugging Face skill](.agents/skills/sfp-hugging-face/SKILL.md) alongside both CDH skills. Apply the [CHIRPS card structure](https://huggingface.co/datasets/CGIAR-CDH/chirps-v3-daily-rnl/tree/b6c05d426a6515718f113d886828575e9641def7) to the actual product. Upload the reviewed YAML unchanged as `<id>.yaml` at the dataset root. Use commit-pinned HTTPS resolve links. In each review JSON object add a `hugging_face` map from repository ID to the 40-character commit containing the documentation and the same data objects. See the [phosphorus example](reviews/drafts/isric-total-phosphorus.yaml.json).
+
+The required GitHub Actions `validate` job runs the package tests and calls the same checker as `python scripts/check-metadata.py`. It reads anonymous metadata from huggingface.co, checks the card and sidecar, compares asset identities across the two revisions, and fails closed on missing evidence or services. It never executes a card snippet or follows an arbitrary submitted URL. Human review covers scientific meaning, permission to redistribute and actual example results. The checks target the reviewed release, so submit a new pin when the package changes. Keep a gated dataset in private preparation until an appropriate access policy is agreed.
+
 ## STAC
 
 The website provides an initial empty static STAC root at `/stac/catalog.json`. It is scaffolding, not a populated catalogue or STAC API. Records will enter STAC only after spatial/temporal extents, asset links and metadata mappings are confirmed and validated. The separate ERA–Carob proof-of-concept remains pending release-ready data.

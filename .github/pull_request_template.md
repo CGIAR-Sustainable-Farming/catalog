@@ -22,6 +22,12 @@ the record prior to submission.
 - [ ] Attribution, original source, processing changes and checksums are documented
 - [ ] Unresolved facts are explicit; no invented dates or ownership
 
+## Hugging Face distributions
+
+- [ ] Each repository has a CHIRPS-style card and matching CDH YAML at its root.
+- [ ] I tested the access examples and checked units, scaling, coverage, licensing and citations.
+- [ ] Data URLs and the review JSON pin the data and documentation commits respectively.
+
 ## Known gaps / notes
 
 <!-- Validation doesn't have to pass to open a PR. If you got confused on a field or left it

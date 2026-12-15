@@ -37,5 +37,8 @@
   "gaps": [
     "Confirm proposed institutional licensing and maintenance roles before formal catalogue approval.",
     "ISRIC names ODbL but the individual record links to DbCL. Both notices are preserved. Confirm interpretation for formal sign-off."
-  ]
+  ],
+  "hugging_face": {
+    "CGIAR-SFP/isric-ssa-phosphorus-250m": "0dc86ddaa35f7d0ab1747a77574a1a36639c1f42"
+  }
 }

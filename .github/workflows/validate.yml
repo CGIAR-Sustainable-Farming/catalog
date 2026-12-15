@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   validate:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +35,9 @@ jobs:
           python-version: "3.12"
       - run: npm ci --ignore-scripts --prefix .standard
       - run: python -m pip install PyYAML requests
-      - name: Validate records and check metadata skill evidence
+      - name: Test Hugging Face package rules
+        run: node --test scripts/hugging-face.test.mjs
+      - name: Validate CDH evidence and verify live Hugging Face packages
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python scripts/check-metadata.py
