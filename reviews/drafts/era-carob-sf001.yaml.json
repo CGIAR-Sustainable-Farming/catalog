@@ -1,0 +1,2628 @@
+{
+  "sha256": "11a92fee4920de049dcadbcbbadc87d6bbe56796105ee78e1ff436199f914c15",
+  "skills_commit": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+  "authored_with": "cdh-metadata",
+  "review_date": "2026-12-22",
+  "source_review": "Combined R7, 332,241 core plus 10,873 non-commercial observations and 94,748 seasonal links. Checked component manifests, Parquet schemas, study registers and licence guide. Source and weather terms continue to apply.",
+  "user_test": "Independent metadata-only test and retest. Linked 113/113 Nigeria and 145/145 Mali days using planting to harvest, kept the missing observation date and reproduced seasonal sums using daily rounding.",
+  "score": 10,
+  "cloud_access": "Public data e7d103446e32062ebf750e43d5fc7d4687a4b259. Anonymous HTTP 206 footers on all 133 Parquet files, HTTP 200 and SHA-256 on 33 ancillary objects. Dataset DOI 10.57967/hf/12670 resolves to this repository. Metadata pin below. All three licence links match the component documentation.",
+  "gaps": [
+    "Incomplete units and CRS metadata. See verifier for type aliases and field coverage.",
+    "Conditional IFPRI redistribution and conflicting IITA terms remain flagged. Keep all component and privacy restrictions."
+  ],
+  "hugging_face": {
+    "CGIAR-SFP/era-carob-agronomy": "30b0f350cae52774a069e26564fc2c9cf4fe343f"
+  },
+  "cdh-metadata-verify": {
+    "record": "drafts/era-carob-sf001.yaml",
+    "id": "era-carob-sf001",
+    "version": "2026-12-21-r7",
+    "schema_version": "v0.5.0",
+    "findings": [
+      {
+        "severity": "MED",
+        "path": "/spatial/crs",
+        "check": "crs",
+        "message": "spatial.crs missing for a geospatial record",
+        "record_value": null,
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/era_control_practice_codes/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/era_control_practice_names/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/era_practice_codes/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/era_practice_names/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/site_id/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "int32",
+        "observed": "INTEGER",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[core-observations]/variables/source_row/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "int32",
+        "observed": "INTEGER",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/era_control_practice_codes/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/era_control_practice_names/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/era_practice_codes/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/era_practice_names/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "array",
+        "observed": "VARCHAR[]",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_n/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_n_1981_2010/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "uint8",
+        "observed": "UTINYINT",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/site_id/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "int32",
+        "observed": "INTEGER",
+        "hint": ""
+      },
+      {
+        "severity": "MED",
+        "path": "/structures[nc-observations]/variables/source_row/data_type",
+        "check": "variable-dtype",
+        "message": "declared dtype differs from column type",
+        "record_value": "int32",
+        "observed": "INTEGER",
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-daily-weather]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]",
+        "check": "columns-undeclared",
+        "message": "columns in the table not described in the structure",
+        "record_value": null,
+        "observed": "[\"record_id\", \"DAP\", \"method\", \"plot_id\", \"emergence_date\", \"transplanting_date\", \"heading_date\", \"flowering_date\", \"maturity_date\", \"growth_stage\", \"LTE_name\"…",
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/aridity_index/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "aridity_index",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/preplanting_precip_total_30d_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_dry_days_NDD_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx35_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_heat_days_NTx40_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_max_dry_spell_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_precip_total_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_rainy_days_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tavg_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_max_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmax_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/season_tmin_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/source_row/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "source_row",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/uncertainty/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "uncertainty",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[core-observations]/variables/wrsi_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "wrsi_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-daily-history]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-daily-weather]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]",
+        "check": "columns-undeclared",
+        "message": "columns in the table not described in the structure",
+        "record_value": null,
+        "observed": "[\"record_id\", \"DAP\", \"method\", \"plot_id\", \"emergence_date\", \"transplanting_date\", \"heading_date\", \"flowering_date\", \"maturity_date\", \"growth_stage\", \"LTE_name\"…",
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/aridity_index/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "aridity_index",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/preplanting_precip_total_30d_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "preplanting_precip_total_30d_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_dry_days_NDD_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_dry_days_NDD_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx35_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx35_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_heat_days_NTx40_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_heat_days_NTx40_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_max_dry_spell_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_max_dry_spell_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_precip_total_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_precip_total_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_rainy_days_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_rainy_days_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tavg_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tavg_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_max_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_max_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmax_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmax_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_n/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_n",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_n_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_n_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/season_tmin_mean_ref_pct_1981_2010/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "season_tmin_mean_ref_pct_1981_2010",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/site_id/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "site_id",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/source_row/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "source_row",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/uncertainty/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "uncertainty",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "LOW",
+        "path": "/structures[nc-observations]/variables/wrsi_pct/unit",
+        "check": "variable-unit",
+        "message": "numeric variable without a unit (use '1' for dimensionless)",
+        "record_value": "wrsi_pct",
+        "observed": null,
+        "hint": ""
+      },
+      {
+        "severity": "INFO",
+        "path": "/",
+        "check": "schema",
+        "message": "validate-yaml.js (v0.5.0): ok",
+        "record_value": null,
+        "observed": null,
+        "hint": ""
+      }
+    ],
+    "checked_urls": 315,
+    "assets_inspected": 133
+  }
+}
